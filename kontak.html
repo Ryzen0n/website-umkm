@@ -6,7 +6,7 @@
     <title>Kontak Ngopi Kuy - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/form.js" defer></script>
-    <script src="js/app.js" defer></script>
+    <script src="js/newsletter.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
@@ -33,58 +33,98 @@
       </nav>
     </header>
     <main id="konten" class="page">
-      <section aria-labelledby="kontak">
+      <section aria-labelledby="kontak-title">
         <h1 id="kontak-title">Kontak Ngopi Kuy</h1>
-        <p>Silakan kirim pertanyaan tentang produk, pesanan, kerja sama, serta kritik dan saran demi peningkatan kualitas layanan kami.
-        </p>
-        <form id="form-kontak" action="#" method="post">
-            <div class="field">
-                <label for="nama">Nama lengkap</label>
-                <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Contoh: Avrelyan" required minlength="3" />
-            </div>
-            <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" placeholder="Contoh: abc123@gmail.com" required />
-            </div>
-            <div class="field">
-                <label for="telepon">Nomor WhatsApp</label>
-                <input id="telepon" name="telepon" type="tel" autocomplete="tel" placeholder="Contoh: 08123456789 (Opsional)" pattern="[0-9]{10,15}" />
-            </div>
-            <fieldset>
-                <legend>Waktu Kontak</legend>
-                <label><input type="radio" name="waktu" value="" checked /> Tidak ada preferensi</label>
-                <label><input type="radio" name="waktu" value="pagi" /> Pagi</label>
-                <label><input type="radio" name="waktu" value="siang" /> Siang</label>
-                <label><input type="radio" name="waktu" value="sore" /> Sore</label>
-                <label><input type="radio" name="waktu" value="malam" /> Malam</label>
-            </fieldset>
-            <div class="field">
+        <p>Silakan kirim pertanyaan tentang produk, pesanan, kerja sama, serta kritik dan saran demi peningkatan kualitas layanan kami.</p>
+        <form id="form-kontak" action="#" method="post" novalidate>
+          <div class="field">
+            <label for="nama">Nama lengkap</label>
+            <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Contoh: Avrelyan" required minlength="3" aria-describedby="nama-error" />
+            <p id="nama-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="Contoh: abc123@gmail.com" required aria-describedby="email-error" />
+            <p id="email-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="telepon">Nomor WhatsApp</label>
+            <input id="telepon" name="telepon" type="tel" autocomplete="tel" placeholder="Contoh: 081234567890 (Opsional)" pattern="(\+62|62|0)8[0-9]{8,11}" aria-describedby="telepon-error" />
+            <p id="telepon-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <fieldset>
+            <legend>Waktu Kontak</legend>
+            <label><input type="radio" name="waktu" value="" checked /> Tidak ada preferensi</label>
+            <label><input type="radio" name="waktu" value="pagi" /> Pagi</label>
+            <label><input type="radio" name="waktu" value="siang" /> Siang</label>
+            <label><input type="radio" name="waktu" value="sore" /> Sore</label>
+            <label><input type="radio" name="waktu" value="malam" /> Malam</label>
+          </fieldset>
+          <div class="field">
             <label for="paket">Paket yang diminati</label>
-            <select id="paket" name="paket" required>
-                <option value="">Pilih paket</option>
-                <option value="rumahan">Paket rumahan</option>
-                <option value="kantor">Paket kantor</option>
-                <option value="reseller">Paket reseller</option>
+            <select id="paket" name="paket" required aria-describedby="paket-error">
+              <option value="">Pilih paket</option>
+              <option value="rumahan">Paket rumahan</option>
+              <option value="kantor">Paket kantor</option>
+              <option value="reseller">Paket reseller</option>
             </select>
-            </div>
-            <fieldset>
-                <legend>Topik pertanyaan</legend>
-                <label><input type="radio" name="topik" value="produk" checked /> Informasi produk</label>
-                <label><input type="radio" name="topik" value="pesanan" /> Status pesanan</label>
-                <label><input type="radio" name="topik" value="kerja-sama" /> Kerja sama</label>
+            <p id="paket-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <fieldset id="topik-group" aria-describedby="topik-error">
+              <legend>Topik pertanyaan</legend>
+              <label><input type="radio" name="topik" value="produk" required aria-describedby="topik-error" /> Informasi produk</label>
+              <label><input type="radio" name="topik" value="pesanan" required aria-describedby="topik-error" /> Status pesanan</label>
+              <label><input type="radio" name="topik" value="kerja-sama" required aria-describedby="topik-error" /> Kerja sama</label>
             </fieldset>
-            <div class="field">
-                <label for="pesan">Pesan</label>
-                <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan dan kesan anda terhadap pelayanan kami" required minlength="10"></textarea>
-            </div>
-
+            <p id="topik-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan Anda (minimal 20 karakter)" required minlength="20" aria-describedby="pesan-error"></textarea>
+            <p id="pesan-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field field-checkbox">
+            <label class="checkbox-label" for="setuju">
+              <input id="setuju" name="setuju" type="checkbox" required aria-describedby="setuju-error" />
+              <span>Saya menyetujui data dummy ini boleh ditampilkan sebagai preview di browser.</span>
+            </label>
+            <p id="setuju-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="form-actions">
             <button type="submit">Tampilkan Preview</button>
+            <button type="button" id="hapus-preferensi" class="ghost-button">Hapus Preferensi</button>
+          </div>
+          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
         </form>
       </section>
 
-        <section aria-labelledby="preview-title">
-            <h2 id="preview-title">Preview Data</h2>
-            <pre id="preview-form" aria-live="polite">Data form akan muncul setelah tombol dikirim.</pre>
+      <section aria-labelledby="preferensi-title">
+        <h2 id="preferensi-title">Preferensi Lokal</h2>
+        <p id="preferensi-status" aria-live="polite">Belum ada preferensi tersimpan.</p>
+      </section>
+
+      <section aria-labelledby="preview-title">
+        <h2 id="preview-title">Preview Data</h2>
+        <pre id="preview-form" aria-live="polite">Data form akan muncul setelah tombol dikirim.</pre>
+      </section>
+
+      <section aria-labelledby="newsletter-title">
+        <h2 id="newsletter-title">Newsletter</h2>
+        <p>Daftar untuk info promo dan menu terbaru Ngopi Kuy.</p>
+        <form id="form-newsletter" action="#" method="post" novalidate>
+          <div class="field">
+            <label for="newsletter-email">Email newsletter</label>
+            <input id="newsletter-email" name="newsletterEmail" type="email" autocomplete="email" placeholder="Contoh: nama@gmail.com" required aria-describedby="newsletter-email-error" />
+            <p id="newsletter-email-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="form-actions">
+            <button type="submit">Langganan</button>
+            <button type="button" id="newsletter-reset" class="ghost-button">Hapus Status</button>
+          </div>
+          <p id="newsletter-feedback" class="form-feedback" aria-live="polite"></p>
+        </form>
+      </section>
     </main>
     <footer class="site-footer">
       <p>&copy; 2026 Ngopi Kuy. Data pada halaman ini bersifat dummy.</p>

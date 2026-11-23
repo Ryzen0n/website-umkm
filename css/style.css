@@ -792,6 +792,66 @@ td {
   background: var(--color-surface-soft, #ffe0d5);
 }
 
+/*P12*/
+.field-error,
+.form-feedback {
+  margin: 0.35rem 0 0;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.field-error {
+  min-height: 1.4rem;
+  font-size: 0.9rem;
+}
+
+#form-kontak [aria-invalid="true"],
+#form-newsletter [aria-invalid="true"],
+[aria-invalid="true"] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgb(185 28 28 / 15%);
+}
+
+.form-feedback.success {
+  color: #166534;
+}
+
+.field-checkbox .checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.field-checkbox input[type="checkbox"] {
+  width: auto;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+}
+
+.form-actions .ghost-button {
+  margin-top: 0;
+}
+
+#form-newsletter .field {
+  margin-bottom: var(--space-3);
+}
+
+#form-newsletter label {
+  display: block;
+  margin: 0 0 var(--space-2);
+}
+
+#form-newsletter input[type="email"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+}
+
+
 
 
 
