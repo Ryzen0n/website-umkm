@@ -1,0 +1,38 @@
+[
+  {
+    "id": "arabika-gayo",
+    "name": "Arabika Gayo",
+    "category": "Kopi",
+    "price": 85000,
+    "stock": 12,
+    "featured": true,
+    "description": "Kopi arabika beraroma buah tropis dan gula aren."
+  },
+  {
+    "id": "robusta-temanggung",
+    "name": "Robusta Temanggung",
+    "category": "Kopi",
+    "price": 65000,
+    "stock": 4,
+    "featured": false,
+    "description": "Robusta pekat untuk susu, espresso blend, dan minuman dingin."
+  },
+  {
+    "id": "paket-seduh-rumahan",
+    "name": "Paket Seduh",
+    "category": "Bundling",
+    "price": 125000,
+    "stock": 0,
+    "featured": false,
+    "description": "Paket hemat alat drip praktis dan bubuk kopi untuk seduh harian."
+  },
+  {
+    "id": "drip-bag-nusantara",
+    "name": "Drip Bag Nusantara",
+    "category": "Kopi",
+    "price": 45000,
+    "stock": 18,
+    "featured": false,
+    "description": "Kopi seduh praktis dalam kemasan drip bag untuk rumah atau kantor."
+  }
+]

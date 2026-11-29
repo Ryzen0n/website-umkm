@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Produk Ngopi Kuy - Website UMKM</title>
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/app.js" defer></script>
+    <script type="module" src="js/catalog-api.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
@@ -83,34 +83,34 @@
         <div class="section-heading">
             <p class="eyebrow">Katalog</p>
             <h2 id="produk-dinamis-title">Produk Unggulan UMKM</h2>
-            <p id="produk-status" class="produk-status">Produk belum dimuat.</p>
-            <p id="produk-unggulan">Produk unggulan akan ditentukan melalui JavaScript.</p>
-            <p id="kategori-ringkasan">Ringkasan kategori akan dimuat melalui JavaScript.</p>
+            <p id="catalog-status" class="catalog-status" aria-live="polite">Produk belum dimuat.</p>
+            <p id="produk-ringkasan">Menunggu data produk.</p>
+            <p id="produk-unggulan">Produk unggulan akan muncul setelah data dimuat.</p>
         </div>
 
         <div class="filter-section">
             <div class="filter-group">
                 <span class="filter-label">Kategori:</span>
                 <div class="filter-bar" aria-label="Filter kategori produk">
-                    <button type="button" class="filter-button is-active" data-filter="Semua">Semua</button>
-                    <button type="button" class="filter-button" data-filter="Kopi">Kopi</button>
-                    <button type="button" class="filter-button" data-filter="Bundling">Bundling</button>
-                    <button type="button" class="filter-button" data-filter="Aksesori">Aksesori</button>
+                    <button type="button" class="filter-button is-active" data-filter="Semua" aria-pressed="true">Semua</button>
+                    <button type="button" class="filter-button" data-filter="Kopi" aria-pressed="false">Kopi</button>
+                    <button type="button" class="filter-button" data-filter="Bundling" aria-pressed="false">Bundling</button>
+                    <button type="button" class="filter-button" data-filter="Aksesori" aria-pressed="false">Aksesori</button>
                 </div>
             </div>
 
             <div class="filter-group">
                 <span class="filter-label">Stok:</span>
                 <div class="filter-bar" aria-label="Filter status stok produk">
-                    <button type="button" class="filter-button is-active" data-stok="Semua">Semua</button>
-                    <button type="button" class="filter-button" data-stok="Tersedia">Tersedia</button>
-                    <button type="button" class="filter-button" data-stok="Stok terbatas">Stok terbatas</button>
-                    <button type="button" class="filter-button" data-stok="Habis">Habis</button>
+                    <button type="button" class="filter-button is-active" data-stok="Semua" aria-pressed="true">Semua</button>
+                    <button type="button" class="filter-button" data-stok="Tersedia" aria-pressed="false">Tersedia</button>
+                    <button type="button" class="filter-button" data-stok="Stok terbatas" aria-pressed="false">Stok terbatas</button>
+                    <button type="button" class="filter-button" data-stok="Habis" aria-pressed="false">Habis</button>
                 </div>
             </div>
         </div>
 
-        <div id="produk-grid" class="product-grid" aria-live="polite"></div>
+        <div id="produk-dinamis" class="js-product-grid" aria-live="polite"></div>
     </section>
     <section aria-labelledby="harga-title">
         <h2 id="harga-title">Daftar Harga</h2>
