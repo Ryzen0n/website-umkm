@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
-  <title id="title">Etalase Kopi Nusa</title>
-  <desc id="desc">Ilustrasi tiga kemasan kopi di atas meja kayu.</desc>
-  <rect width="640" height="360" fill="#f3f5f5" />
-  <rect y="260" width="640" height="100" fill="#c7bbb4" />
+  <title id="title">Kemasan Kopi Ngopi Kuy</title>
+  <desc id="desc">Ilustrasi tiga kemasan biji dan bubuk kopi Ngopi Kuy di atas meja kayu.</desc>
+  <rect width="640" height="360" fill="#fbf6f0" />
+  <rect y="262" width="640" height="98" fill="#d6c3b3" />
   <g fill="#6f3b1f">
-    <rect x="120" y="100" width="110" height="170" rx="12" />
-    <rect x="265" y="70" width="110" height="200" rx="12" />
-    <rect x="410" y="115" width="110" height="155" rx="12" />
+    <rect x="115" y="102" width="114" height="168" rx="12" />
+    <rect x="263" y="72" width="114" height="198" rx="12" fill="#4a2c2a" />
+    <rect x="411" y="116" width="114" height="154" rx="12" />
   </g>
-  <g fill="#ffd166" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle">
-    <text x="175" y="190">Tubruk</text>
-    <text x="320" y="175">Expresso</text>
-    <text x="465" y="195">Tea</text>
+  <g fill="#f7efe7" font-family="Cabin, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="172" y="194">Arabika</text>
+    <text x="320" y="178">Robusta</text>
+    <text x="468" y="202">Drip Bag</text>
   </g>
 </svg>

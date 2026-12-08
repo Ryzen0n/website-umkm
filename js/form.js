@@ -5,14 +5,28 @@ const preview = document.querySelector("#preview-form");
 const formFeedback = document.querySelector("#form-feedback");
 const preferensiStatus = document.querySelector("#preferensi-status");
 const tombolHapus = document.querySelector("#hapus-preferensi");
+const produkNotice = document.querySelector("#produk-context-notice");
+const errorSummary = document.querySelector("#form-error-summary");
+const errorList = document.querySelector("#form-error-list");
 
-const fields = ["nama", "email", "telepon", "paket", "pesan", "setuju"].map((id) =>
-  document.querySelector(`#${id}`)
-);
+const fieldIds = ["nama", "email", "telepon", "paket", "jumlah", "layanan", "pesan", "setuju"];
+const fields = fieldIds.map((id) => document.querySelector(`#${id}`));
 const topikInputs = document.querySelectorAll('input[name="topik"]');
 const topikGroup = document.querySelector("#topik-group");
 const topikError = document.querySelector("#topik-error");
 const defaultPreview = preview ? preview.textContent : "";
+
+const fieldLabels = {
+  nama: "Nama lengkap",
+  email: "Email",
+  telepon: "Nomor WhatsApp",
+  paket: "Produk atau paket",
+  jumlah: "Jumlah",
+  layanan: "Metode layanan",
+  topik: "Topik pertanyaan",
+  pesan: "Pesan atau catatan",
+  setuju: "Persetujuan simulasi",
+};
 
 function getFieldError(field) {
   const validity = field.validity;
@@ -21,9 +35,14 @@ function getFieldError(field) {
     validity.valueMissing ||
     (field.required && field.type !== "checkbox" && field.value.trim() === "")
   ) {
-    if (field.id === "setuju") return "Konfirmasi persetujuan wajib dicentang.";
-    if (field.id === "paket") return "Pilih paket yang diminati.";
+    if (field.id === "setuju") return "Konfirmasi persetujuan simulasi wajib dicentang.";
+    if (field.id === "paket") return "Pilih produk atau paket yang diminati.";
+    if (field.id === "layanan") return "Pilih metode layanan.";
     return "Bagian ini wajib diisi.";
+  }
+  if (validity.badInput) return "Masukkan angka yang valid.";
+  if (validity.rangeUnderflow || validity.rangeOverflow) {
+    return `Jumlah harus antara ${field.min} sampai ${field.max}.`;
   }
   if (validity.typeMismatch) return "Format email belum sesuai.";
   if (validity.tooShort || (field.minLength > 0 && field.value.trim().length < field.minLength)) {
@@ -72,20 +91,60 @@ function validasiTopik() {
   return terpilih;
 }
 
+function sembunyikanErrorSummary() {
+  if (!errorSummary || !errorList) return;
+  errorSummary.setAttribute("hidden", "");
+  errorList.replaceChildren();
+}
+
+function tampilkanErrorSummary(daftarError) {
+  if (!errorSummary || !errorList) return;
+  errorList.replaceChildren();
+
+  daftarError.forEach(({ id, label, pesan, target }) => {
+    const li = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `#${id}`;
+    link.textContent = `${label}: ${pesan}`;
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      target?.focus();
+    });
+    li.append(link);
+    errorList.append(li);
+  });
+
+  errorSummary.removeAttribute("hidden");
+  errorSummary.focus();
+}
+
+function getSelectedLabel(selectId, value) {
+  const selectEl = document.querySelector(`#${selectId}`);
+  if (!selectEl) return value;
+  const option = Array.from(selectEl.options).find((opt) => opt.value === value);
+  return option ? option.textContent : value;
+}
+
 function tampilkanPreview() {
   const data = new FormData(form);
+  const produkLabel = getSelectedLabel("paket", String(data.get("paket") || ""));
+  const layananLabel = getSelectedLabel("layanan", String(data.get("layanan") || ""));
+
   preview.textContent = [
+    "[SIMULASI LOKAL - TIDAK DIKIRIM KE SERVER]",
     `Nama: ${data.get("nama")}`,
     `Email: ${data.get("email")}`,
     `Telepon: ${data.get("telepon") || "-"}`,
     `Waktu Kontak: ${data.get("waktu") || "Tidak ada preferensi"}`,
-    `Paket: ${data.get("paket")}`,
+    `Produk / Paket: ${produkLabel}`,
+    `Jumlah: ${data.get("jumlah")}`,
+    `Metode Layanan: ${layananLabel}`,
     `Topik: ${data.get("topik")}`,
     `Pesan: ${data.get("pesan")}`,
     `Persetujuan: ${data.has("setuju") ? "Disetujui" : "Belum disetujui"}`,
   ].join("\n");
 
-  formFeedback.textContent = "Form valid. Preview berhasil dibuat.";
+  formFeedback.textContent = "Form valid. Preview simulasi berhasil dibuat di browser.";
   formFeedback.classList.add("success");
 }
 
@@ -93,18 +152,24 @@ function simpanPreferensi() {
   const data = new FormData(form);
   const preferensi = {
     paket: data.get("paket"),
+    layanan: data.get("layanan"),
     topik: data.get("topik"),
     waktu: data.get("waktu"),
     updatedAt: new Date().toISOString(),
   };
 
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(preferensi));
-  if (preferensiStatus) {
-    preferensiStatus.textContent = `Preferensi tersimpan: paket ${preferensi.paket}, topik ${preferensi.topik}.`;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(preferensi));
+    if (preferensiStatus) {
+      const labelPaket = getSelectedLabel("paket", String(preferensi.paket || ""));
+      preferensiStatus.textContent = `Preferensi tersimpan: ${labelPaket}, topik ${preferensi.topik}.`;
+    }
+  } catch (error) {
+    console.warn("Gagal menyimpan preferensi ke localStorage.", error);
   }
 }
 
-function muatPreferensi() {
+function muatPreferensi(skipPaket = false) {
   try {
     const tersimpan = localStorage.getItem(STORAGE_KEY);
     if (!tersimpan) return;
@@ -115,10 +180,21 @@ function muatPreferensi() {
     }
 
     const paketEl = document.querySelector("#paket");
-    if (paketEl) paketEl.value = preferensi.paket ?? "";
+    if (!skipPaket && paketEl && typeof preferensi.paket === "string") {
+      const hasOption = Array.from(paketEl.options).some((opt) => opt.value === preferensi.paket);
+      if (hasOption) paketEl.value = preferensi.paket;
+    }
 
-    const topik = Array.from(topikInputs).find((input) => input.value === preferensi.topik);
-    if (topik) topik.checked = true;
+    const layananEl = document.querySelector("#layanan");
+    if (layananEl && typeof preferensi.layanan === "string") {
+      const hasOption = Array.from(layananEl.options).some((opt) => opt.value === preferensi.layanan);
+      if (hasOption) layananEl.value = preferensi.layanan;
+    }
+
+    if (!skipPaket) {
+      const topik = Array.from(topikInputs).find((input) => input.value === preferensi.topik);
+      if (topik) topik.checked = true;
+    }
 
     const waktu = Array.from(document.querySelectorAll('input[name="waktu"]')).find(
       (input) => input.value === (preferensi.waktu ?? "")
@@ -126,7 +202,10 @@ function muatPreferensi() {
     if (waktu) waktu.checked = true;
 
     if (preferensiStatus && (preferensi.paket || preferensi.topik)) {
-      preferensiStatus.textContent = `Preferensi dimuat: paket ${preferensi.paket || "-"}, topik ${preferensi.topik || "-"}.`;
+      const labelPaket = preferensi.paket
+        ? getSelectedLabel("paket", String(preferensi.paket))
+        : "-";
+      preferensiStatus.textContent = `Preferensi dimuat: ${labelPaket}, topik ${preferensi.topik || "-"}.`;
     }
   } catch (error) {
     console.warn("Preferensi tidak valid.", error);
@@ -134,13 +213,47 @@ function muatPreferensi() {
   }
 }
 
-if (form) {
-  console.log(fields);
+function terapkanProdukDariUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const produkId = params.get("produk");
+  if (!produkId) return false;
 
+  const paketEl = document.querySelector("#paket");
+  if (!paketEl) return false;
+
+  const matchingOption = Array.from(paketEl.options).find((opt) => opt.value === produkId);
+  if (!matchingOption) return false;
+
+  paketEl.value = produkId;
+  tampilkanError(paketEl, "");
+
+  const topikPesanan = Array.from(topikInputs).find((input) => input.value === "pesanan");
+  if (topikPesanan) {
+    topikPesanan.checked = true;
+    validasiTopik();
+  }
+
+  if (produkNotice) {
+    produkNotice.textContent = `Produk dipilih dari katalog: ${matchingOption.textContent}. Silakan lengkapi detail simulasi Anda.`;
+    produkNotice.removeAttribute("hidden");
+  }
+
+  return true;
+}
+
+if (form) {
   fields.forEach((field) => {
     if (!field) return;
     const eventType = field.tagName === "SELECT" || field.type === "checkbox" ? "change" : "blur";
-    field.addEventListener(eventType, () => validasiField(field));
+    field.addEventListener(eventType, () => {
+      if (
+        eventType === "change" ||
+        field.value.trim() !== "" ||
+        field.getAttribute("aria-invalid") === "true"
+      ) {
+        validasiField(field);
+      }
+    });
     field.addEventListener("input", () => {
       if (field.getAttribute("aria-invalid") === "true") validasiField(field);
     });
@@ -153,18 +266,38 @@ if (form) {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const semuaValid = fields.map(validasiField).every(Boolean);
-    const topikValid = validasiTopik();
+    const daftarError = [];
+    fields.forEach((field) => {
+      if (!field) return;
+      if (!validasiField(field)) {
+        daftarError.push({
+          id: field.id,
+          label: fieldLabels[field.id] || field.id,
+          pesan: getFieldError(field),
+          target: field,
+        });
+      }
+    });
 
-    if (!semuaValid || !topikValid || !form.checkValidity()) {
+    const topikValid = validasiTopik();
+    if (!topikValid) {
+      daftarError.push({
+        id: "topik-group",
+        label: fieldLabels.topik,
+        pesan: "Pilih topik pertanyaan.",
+        target: topikInputs[0] || topikGroup,
+      });
+    }
+
+    if (daftarError.length > 0 || !form.checkValidity()) {
       formFeedback.textContent = "Periksa kembali bagian yang ditandai.";
       formFeedback.classList.remove("success");
       if (preview) preview.textContent = defaultPreview;
-      form.reportValidity();
-      form.querySelector(":invalid")?.focus();
+      tampilkanErrorSummary(daftarError);
       return;
     }
 
+    sembunyikanErrorSummary();
     simpanPreferensi();
     tampilkanPreview();
   });
@@ -175,6 +308,11 @@ if (form) {
     if (paketEl) {
       paketEl.value = "";
       tampilkanError(paketEl, "");
+    }
+    const layananEl = document.querySelector("#layanan");
+    if (layananEl) {
+      layananEl.selectedIndex = 0;
+      tampilkanError(layananEl, "");
     }
     topikInputs.forEach((input) => {
       input.checked = false;
@@ -193,5 +331,6 @@ if (form) {
     formFeedback.classList.remove("success");
   });
 
-  muatPreferensi();
+  const adaProdukUrl = terapkanProdukDariUrl();
+  muatPreferensi(adaProdukUrl);
 }

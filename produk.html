@@ -3,7 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Produk Ngopi Kuy - Website UMKM</title>
+    <meta
+      name="description"
+      content="Katalog produk kopi seduh, minuman non-kopi, biji kemasan, dan paket diskusi dari Ngopi Kuy Pekalongan."
+    />
+    <title>Produk Ngopi Kuy - Kedai Kopi Lokal Pekalongan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -19,14 +29,28 @@
     <header class="site-header">
       <nav class="nav" aria-label="Navigasi utama">
         <a class="brand" href="index.html">
-            <img src="assets/images/logo_web.jpg" alt="Logo Ngopi Kuy" class="logo" width="60" height="60" />
+          <img
+            src="assets/images/logo_web.jpg"
+            alt="Logo Ngopi Kuy"
+            class="logo"
+            width="52"
+            height="52"
+          />
+          <span>Ngopi Kuy</span>
         </a>
-        <button class="nav-toggle" type="button"
-          aria-expanded="false" aria-controls="menu-utama"
-          aria-label="Buka menu navigasi">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-utama"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </span>
+          <span>Menu</span>
         </button>
 
         <ul id="menu-utama">
@@ -38,102 +62,59 @@
         </ul>
       </nav>
     </header>
-    <main id="konten" class="page container py-5">
-      <section class="mb-4" aria-labelledby="produk-title">
+
+    <main id="konten" class="page">
+      <section class="surface-panel" aria-labelledby="produk-title">
         <div class="row align-items-center g-4">
           <div class="col-md-7">
-            <p class="eyebrow">UMKM Pekalongan</p>
+            <p class="eyebrow">Katalog &amp; Menu</p>
             <h1 id="produk-title">Produk Ngopi Kuy</h1>
-            <p class="mb-0">Ngopi Kuy menawarkan berbagai produk kopi dan non-kopi yang dapat dinikmati di rumah, kantor, atau sebagai hadiah untuk orang terdekat. Setiap produk kami dibuat dengan bahan berkualitas dan proses yang teliti untuk memastikan rasa yang konsisten dan memuaskan.</p>
+            <p class="mb-0">
+              Temukan minuman kopi seduh, pilihan non-kopi, biji kemasan, dan paket diskusi tim. Anda dapat menyaring menu berdasarkan kategori maupun stok, melihat detail produk, lalu mengirim pertanyaan atau simulasi pesanan.
+            </p>
           </div>
           <div class="col-md-5">
-            <div class="p-4 rounded-4 bg-light border">
-              <h2 id="kategori-title" class="h5 mb-2">Kategori Produk</h2>
+            <div class="soft-panel p-3">
+              <h2 id="kategori-title" class="h5 mb-2">Kelompok Produk</h2>
               <ul class="mb-0">
-                <li>Paket seduh rumahan</li>
-                <li>Paket kantor mingguan</li>
-                <li>Paket tester untuk pelanggan baru</li>
+                <li><strong>Kopi Seduh:</strong> Tubruk, Cappuccino, dan V60 harian.</li>
+                <li><strong>Non-Kopi:</strong> Teh, Green Tea, Cokelat, dan Matcha Latte.</li>
+                <li><strong>Kemasan &amp; Paket:</strong> Biji &amp; Bubuk Kemasan, Paket Seduh, dan Paket Diskusi.</li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="mb-4" aria-labelledby="produk-pilihan-title">
-        <h2 id="produk-pilihan-title" class="mb-3">Produk Pilihan</h2>
-        <div class="row g-4">
-          <article class="col-md-6 col-lg-4">
-            <div class="card product-card h-100 shadow-sm">
-              <div class="card-body d-flex flex-column gap-2">
-                <span class="badge text-bg-warning align-self-start">Terlaris</span>
-                <h3 class="h5 card-title mb-0">Kopi Tubruk Signature</h3>
-                <p class="card-text mb-0">Karakter cokelat dan kacang dengan body yang kuat.</p>
-                <p class="price mb-3">Rp45.000</p>
-                <div class="card-actions mt-auto">
-                  <a class="btn btn-primary" href="kontak.html"><i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Tanya produk</a>
-                  <a class="btn btn-outline-secondary" href="#harga-title">Lihat tabel harga</a>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="col-md-6 col-lg-4">
-            <div class="card product-card h-100 shadow-sm">
-              <div class="card-body d-flex flex-column gap-2">
-                <span class="badge bg-light text-dark border align-self-start">Segar</span>
-                <h3 class="h5 card-title mb-0">Cold Brew Aren</h3>
-                <p class="card-text mb-0">Kopi dingin dengan rasa ringan dan manis aren seimbang.</p>
-                <p class="price mb-3">Rp22.000</p>
-                <div class="card-actions mt-auto">
-                  <a class="btn btn-primary" href="kontak.html"><i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Tanya produk</a>
-                  <a class="btn btn-outline-secondary" href="#harga-title">Lihat tabel harga</a>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="col-md-6 col-lg-4">
-            <div class="card product-card h-100 shadow-sm">
-              <div class="card-body d-flex flex-column gap-2">
-                <span class="badge bg-light text-dark border align-self-start">Hemat</span>
-                <h3 class="h5 card-title mb-0">Paket Seduh Rumahan</h3>
-                <p class="card-text mb-0">Kopi 250 gram, filter, dan panduan seduh untuk pemula.</p>
-                <p class="price mb-3">Rp75.000</p>
-                <div class="card-actions mt-auto">
-                  <a class="btn btn-primary" href="kontak.html"><i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Tanya produk</a>
-                  <a class="btn btn-outline-secondary" href="#harga-title">Lihat tabel harga</a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="product-section mb-4" aria-labelledby="produk-dinamis-title">
+      <section class="page-section product-section" aria-labelledby="produk-dinamis-title">
         <div class="section-heading">
-          <p class="eyebrow">Katalog</p>
-          <h2 id="produk-dinamis-title">Produk Unggulan UMKM</h2>
-          <p id="catalog-status" class="catalog-status" aria-live="polite">Produk belum dimuat.</p>
+          <p class="eyebrow">Daftar Interaktif</p>
+          <h2 id="produk-dinamis-title">Katalog Produk Ngopi Kuy</h2>
+          <p id="catalog-status" class="catalog-status" aria-live="polite">Mempersiapkan katalog...</p>
+          <p id="produk-unggulan">Menu unggulan akan muncul setelah data dimuat.</p>
           <p id="produk-ringkasan">Menunggu data produk.</p>
-          <p id="produk-unggulan">Produk unggulan akan muncul setelah data dimuat.</p>
         </div>
 
-        <div class="filter-section">
-          <div class="filter-group">
-            <span class="filter-label">Kategori:</span>
-            <div class="filter-bar" aria-label="Filter kategori produk">
-              <button type="button" class="filter-button is-active" data-filter="Semua" aria-pressed="true">Semua</button>
-              <button type="button" class="filter-button" data-filter="Kopi" aria-pressed="false">Kopi</button>
-              <button type="button" class="filter-button" data-filter="Bundling" aria-pressed="false">Bundling</button>
-              <button type="button" class="filter-button" data-filter="Aksesori" aria-pressed="false">Aksesori</button>
+        <div class="catalog-controls">
+          <div class="filter-section">
+            <div class="filter-group">
+              <span class="filter-label">Kategori:</span>
+              <div class="filter-bar" aria-label="Filter kategori produk">
+                <button type="button" class="filter-button is-active" data-filter="Semua" aria-pressed="true">Semua</button>
+                <button type="button" class="filter-button" data-filter="Kopi Seduh" aria-pressed="false">Kopi Seduh</button>
+                <button type="button" class="filter-button" data-filter="Non-Kopi" aria-pressed="false">Non-Kopi</button>
+                <button type="button" class="filter-button" data-filter="Kemasan & Paket" aria-pressed="false">Kemasan &amp; Paket</button>
+              </div>
             </div>
-          </div>
 
-          <div class="filter-group">
-            <span class="filter-label">Stok:</span>
-            <div class="filter-bar" aria-label="Filter status stok produk">
-              <button type="button" class="filter-button is-active" data-stok="Semua" aria-pressed="true">Semua</button>
-              <button type="button" class="filter-button" data-stok="Tersedia" aria-pressed="false">Tersedia</button>
-              <button type="button" class="filter-button" data-stok="Stok terbatas" aria-pressed="false">Stok terbatas</button>
-              <button type="button" class="filter-button" data-stok="Habis" aria-pressed="false">Habis</button>
+            <div class="filter-group">
+              <span class="filter-label">Stok:</span>
+              <div class="filter-bar" aria-label="Filter status stok produk">
+                <button type="button" class="filter-button is-active" data-stok="Semua" aria-pressed="true">Semua</button>
+                <button type="button" class="filter-button" data-stok="Tersedia" aria-pressed="false">Tersedia</button>
+                <button type="button" class="filter-button" data-stok="Stok terbatas" aria-pressed="false">Stok terbatas</button>
+                <button type="button" class="filter-button" data-stok="Habis" aria-pressed="false">Habis</button>
+              </div>
             </div>
           </div>
         </div>
@@ -141,8 +122,32 @@
         <div id="produk-dinamis" class="js-product-grid row g-4" aria-live="polite"></div>
       </section>
 
-      <section class="my-5" aria-labelledby="faq-title">
-        <h2 id="faq-title" class="mb-3">FAQ Produk</h2>
+      <section class="page-section" aria-labelledby="harga-title">
+        <h2 id="harga-title" class="mb-3">Ringkasan Daftar Harga</h2>
+        <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
+          <table class="table table-bordered table-hover align-middle mb-0 caption-top">
+            <caption id="daftar-harga-caption">
+              Daftar harga resmi produk Ngopi Kuy (tersinkron otomatis dengan katalog JSON)
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Produk</th>
+                <th scope="col">Kategori</th>
+                <th scope="col">Harga</th>
+                <th scope="col">Status Stok</th>
+              </tr>
+            </thead>
+            <tbody id="daftar-harga-body">
+              <tr>
+                <td colspan="4">Memuat daftar harga...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="page-section" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="mb-3">Pertanyaan Seputar Produk &amp; Pemesanan</h2>
         <div class="accordion" id="faqProduk">
           <div class="accordion-item">
             <h3 class="accordion-header">
@@ -154,15 +159,16 @@
                 aria-expanded="true"
                 aria-controls="faq-pesan"
               >
-                Bagaimana cara memesan produk Ngopi Kuy?
+                Bagaimana cara memesan atau menanyakan produk Ngopi Kuy?
               </button>
             </h3>
             <div id="faq-pesan" class="accordion-collapse collapse show" data-bs-parent="#faqProduk">
               <div class="accordion-body">
-                Pesanan dan pertanyaan paket dapat dikirim melalui <a href="kontak.html">halaman Kontak</a>. Admin akan mengonfirmasi stok dan ongkir sebelum pesanan diproses.
+                Klik tombol <strong>Pesan / Tanya</strong> pada kartu produk untuk menuju <a href="kontak.html">halaman Kontak</a> dengan produk terpilih otomatis. Form pada situs ini berjalan sebagai simulasi preview di browser tanpa pengiriman ke server.
               </div>
             </div>
           </div>
+
           <div class="accordion-item">
             <h3 class="accordion-header">
               <button
@@ -173,15 +179,16 @@
                 aria-expanded="false"
                 aria-controls="faq-paket"
               >
-                Apa perbedaan paket rumahan, kantor, dan tester?
+                Apa perbedaan Biji Kemasan, Paket Seduh Rumahan, dan Paket Diskusi &amp; Kantor?
               </button>
             </h3>
             <div id="faq-paket" class="accordion-collapse collapse" data-bs-parent="#faqProduk">
               <div class="accordion-body">
-                Paket seduh rumahan ditujukan untuk konsumsi harian di rumah. Paket kantor disiapkan untuk kebutuhan mingguan tim kerja, sedangkan paket tester membantu pelanggan baru mencoba varian rasa terlebih dahulu.
+                Biji &amp; Bubuk Kopi Kemasan berisi kopi sangrai pilihan untuk diseduh sendiri. Paket Seduh Rumahan menambahkan dripper V60 dan filter untuk pemula, sedangkan Paket Diskusi &amp; Kantor berisi pilihan minuman siap minum untuk tim atau rapat.
               </div>
             </div>
           </div>
+
           <div class="accordion-item">
             <h3 class="accordion-header">
               <button
@@ -192,79 +199,92 @@
                 aria-expanded="false"
                 aria-controls="faq-stok"
               >
-                Bagaimana jika stok produk tertulis habis atau terbatas?
+                Bagaimana jika produk berstatus stok terbatas atau habis?
               </button>
             </h3>
             <div id="faq-stok" class="accordion-collapse collapse" data-bs-parent="#faqProduk">
               <div class="accordion-body">
-                Untuk produk berstatus habis atau stok terbatas, Anda dapat menanyakan jadwal ketersediaan berikutnya kepada admin melalui halaman Kontak sesuai jam layanan kedai.
+                Untuk item dengan stok terbatas atau habis (seperti Paket Seduh Rumahan), Anda dapat memakai tombol <strong>Tanya Stok</strong> untuk mengonfirmasi jadwal sangrai atau restok berikutnya sesuai jam buka kedai.
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      <section aria-labelledby="harga-title">
-        <h2 id="harga-title" class="mb-3">Daftar Harga</h2>
-        <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
-        <table class="table table-bordered table-hover align-middle mb-0 caption-top">
-            <caption id="daftar-harga-caption">Daftar harga produk Ngopi Kuy</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Produk</th>
-                    <th scope="col">Harga</th>
-                    <th scope="col">Stok</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <th scope="row">Kopi Tubruk Signature</th>
-                    <td>Rp45.000</td>
-                    <td>Tersedia</td>
-                </tr>
-                <tr>
-                    <th scope="row">Cold Brew Aren</th>
-                    <td>Rp22.000</td>
-                    <td>Tersedia</td>
-                </tr>
-                <tr>
-                    <th scope="row">Espresso Shot</th>
-                    <td>Rp15.000</td>
-                    <td>Tersedia</td>
-                </tr>
-                <tr>
-                    <th scope="row">Cappucino</th>
-                    <td>Rp17.000</td>
-                    <td>Tersedia</td>
-                </tr>
-                <tr>
-                    <th scope="row">Tea</th>
-                    <td>Rp14.000</td>
-                    <td>Tersedia</td>
-                </tr>
-                <tr>
-                    <th scope="row">Green Tea</th>
-                    <td>Rp12.000</td>
-                    <td>Tersedia</td>
-                </tr>
-                <tr>
-                    <th scope="row">Hot Chocolate</th>
-                    <td>Rp14.000</td>
-                    <td>Tersedia</td>
-                </tr>
-                <tr>
-                    <th scope="row">Matcha Latte</th>
-                    <td>Rp18.000</td>
-                    <td>Tersedia</td>
-                </tr>
-            </tbody>
-        </table>
-        </div>
-    </section>
     </main>
+
+    <!-- Modal Detail Produk -->
+    <div
+      class="modal fade"
+      id="produkModal"
+      tabindex="-1"
+      aria-labelledby="produkModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="produkModalTitle">Detail Produk</h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Tutup detail produk"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <img
+              id="produkModalImage"
+              src="assets/images/etalase-kopi.svg"
+              alt="Pratinjau produk"
+              width="640"
+              height="360"
+              class="rounded-3 border mb-3 w-100"
+            />
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+              <span id="produkModalCategory" class="badge text-bg-light border text-dark">Kategori</span>
+              <div id="produkModalStock"></div>
+            </div>
+            <p id="produkModalDesc" class="mb-3"></p>
+            <dl class="row mb-0 small">
+              <dt class="col-4">Catatan Rasa</dt>
+              <dd id="produkModalNotes" class="col-8">-</dd>
+              <dt class="col-4">Cocok Untuk</dt>
+              <dd id="produkModalRecommended" class="col-8">-</dd>
+              <dt class="col-4">Harga</dt>
+              <dd id="produkModalPrice" class="col-8 fw-bold">-</dd>
+            </dl>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+              Tutup
+            </button>
+            <a id="produkModalAction" class="btn btn-primary" href="kontak.html">
+              Pesan / Tanya Produk Ini
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <footer class="site-footer">
-      <p>&copy; 2026 Ngopi Kuy. Data pada halaman ini bersifat dummy.</p>
+      <div class="footer-inner">
+        <div>
+          <p class="footer-title">Ngopi Kuy Pekalongan</p>
+          <p>Panjang, Pekalongan | Senin-Jumat 08.00-20.00, Sabtu-Minggu 09.00-18.00</p>
+        </div>
+        <div>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+          <p>&copy; 2026 Ngopi Kuy. Data dan formulir pada website ini bersifat dummy untuk simulasi frontend.</p>
+        </div>
+      </div>
     </footer>
+
     <script
       src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
       defer

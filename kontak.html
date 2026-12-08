@@ -3,24 +3,57 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kontak Ngopi Kuy - Website UMKM</title>
+    <meta
+      name="description"
+      content="Form kontak, pertanyaan produk, dan simulasi pemesanan lokal Ngopi Kuy Pekalongan."
+    />
+    <title>Kontak Ngopi Kuy - Kedai Kopi Lokal Pekalongan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/form.js" defer></script>
     <script src="js/newsletter.js" defer></script>
+    <script src="js/script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
     <header class="site-header">
       <nav class="nav" aria-label="Navigasi utama">
         <a class="brand" href="index.html">
-          <img src="assets/images/logo_web.jpg" alt="Logo Ngopi Kuy" class="logo">
+          <img
+            src="assets/images/logo_web.jpg"
+            alt="Logo Ngopi Kuy"
+            class="logo"
+            width="52"
+            height="52"
+          />
+          <span>Ngopi Kuy</span>
         </a>
-        <button class="nav-toggle" type="button"
-          aria-expanded="false" aria-controls="menu-utama"
-          aria-label="Buka menu navigasi">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-utama"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </span>
+          <span>Menu</span>
         </button>
 
         <ul id="menu-utama">
@@ -32,103 +65,235 @@
         </ul>
       </nav>
     </header>
+
     <main id="konten" class="page">
-      <section aria-labelledby="kontak-title">
-        <h1 id="kontak-title">Kontak Ngopi Kuy</h1>
-        <p>Silakan kirim pertanyaan tentang produk, pesanan, kerja sama, serta kritik dan saran demi peningkatan kualitas layanan kami.</p>
-        <form id="form-kontak" action="#" method="post" novalidate>
-          <div class="field">
-            <label for="nama">Nama lengkap</label>
-            <input id="nama" name="nama" type="text" autocomplete="name" placeholder="Contoh: Avrelyan" required minlength="3" aria-describedby="nama-error" />
-            <p id="nama-error" class="field-error" aria-live="polite"></p>
+      <section class="mb-4" aria-labelledby="kontak-title">
+        <p class="eyebrow">Layanan Pelanggan</p>
+        <h1 id="kontak-title">Kontak &amp; Simulasi Pemesanan</h1>
+        <p class="mb-0">
+          Kirim pertanyaan seputar menu, ketersediaan stok, kerja sama, atau simulasi pesanan. Preview di bawah hanya diproses di browser dan tidak dikirim ke server.
+        </p>
+      </section>
+
+      <div class="row g-4 align-items-start">
+        <section class="col-lg-7" aria-labelledby="form-heading">
+          <h2 id="form-heading" class="h4 mb-3">Formulir Kontak</h2>
+          <p id="produk-context-notice" class="context-notice" hidden aria-live="polite"></p>
+          <div id="form-error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+            <strong>Periksa beberapa isian berikut sebelum membuat preview:</strong>
+            <ul id="form-error-list"></ul>
           </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="Contoh: abc123@gmail.com" required aria-describedby="email-error" />
-            <p id="email-error" class="field-error" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="telepon">Nomor WhatsApp</label>
-            <input id="telepon" name="telepon" type="tel" autocomplete="tel" placeholder="Contoh: 081234567890 (Opsional)" pattern="(\+62|62|0)8[0-9]{8,11}" aria-describedby="telepon-error" />
-            <p id="telepon-error" class="field-error" aria-live="polite"></p>
-          </div>
-          <fieldset>
-            <legend>Waktu Kontak</legend>
-            <label><input type="radio" name="waktu" value="" checked /> Tidak ada preferensi</label>
-            <label><input type="radio" name="waktu" value="pagi" /> Pagi</label>
-            <label><input type="radio" name="waktu" value="siang" /> Siang</label>
-            <label><input type="radio" name="waktu" value="sore" /> Sore</label>
-            <label><input type="radio" name="waktu" value="malam" /> Malam</label>
-          </fieldset>
-          <div class="field">
-            <label for="paket">Paket yang diminati</label>
-            <select id="paket" name="paket" required aria-describedby="paket-error">
-              <option value="">Pilih paket</option>
-              <option value="rumahan">Paket rumahan</option>
-              <option value="kantor">Paket kantor</option>
-              <option value="reseller">Paket reseller</option>
-            </select>
-            <p id="paket-error" class="field-error" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <fieldset id="topik-group" aria-describedby="topik-error">
-              <legend>Topik pertanyaan</legend>
-              <label><input type="radio" name="topik" value="produk" required aria-describedby="topik-error" /> Informasi produk</label>
-              <label><input type="radio" name="topik" value="pesanan" required aria-describedby="topik-error" /> Status pesanan</label>
-              <label><input type="radio" name="topik" value="kerja-sama" required aria-describedby="topik-error" /> Kerja sama</label>
+
+          <form id="form-kontak" class="form-panel" action="#" method="post" novalidate>
+            <div class="field">
+              <label for="nama">Nama lengkap</label>
+              <input
+                id="nama"
+                name="nama"
+                type="text"
+                autocomplete="name"
+                placeholder="Masukkan nama lengkap (minimal 3 karakter)"
+                required
+                minlength="3"
+                aria-describedby="nama-error"
+              />
+              <p id="nama-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="nama@email.com"
+                required
+                aria-describedby="email-error"
+              />
+              <p id="email-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="telepon">Nomor WhatsApp (opsional)</label>
+              <input
+                id="telepon"
+                name="telepon"
+                type="tel"
+                autocomplete="tel"
+                placeholder="08xxxxxxxxxx (10-13 digit)"
+                pattern="(\+62|62|0)8[0-9]{8,11}"
+                aria-describedby="telepon-error"
+              />
+              <p id="telepon-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <fieldset>
+              <legend>Waktu Kontak yang Diinginkan</legend>
+              <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="waktu" value="" checked /> Tidak ada preferensi</label>
+                <label class="radio-option"><input type="radio" name="waktu" value="pagi" /> Pagi</label>
+                <label class="radio-option"><input type="radio" name="waktu" value="siang" /> Siang</label>
+                <label class="radio-option"><input type="radio" name="waktu" value="sore" /> Sore</label>
+                <label class="radio-option"><input type="radio" name="waktu" value="malam" /> Malam</label>
+              </div>
             </fieldset>
-            <p id="topik-error" class="field-error" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="pesan">Pesan</label>
-            <textarea id="pesan" name="pesan" rows="4" placeholder="Tulis pesan Anda (minimal 20 karakter)" required minlength="20" aria-describedby="pesan-error"></textarea>
-            <p id="pesan-error" class="field-error" aria-live="polite"></p>
-          </div>
-          <div class="field field-checkbox">
-            <label class="checkbox-label" for="setuju">
-              <input id="setuju" name="setuju" type="checkbox" required aria-describedby="setuju-error" />
-              <span>Saya menyetujui data dummy ini boleh ditampilkan sebagai preview di browser.</span>
-            </label>
-            <p id="setuju-error" class="field-error" aria-live="polite"></p>
-          </div>
-          <div class="form-actions">
-            <button type="submit">Tampilkan Preview</button>
-            <button type="button" id="hapus-preferensi" class="ghost-button">Hapus Preferensi</button>
-          </div>
-          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
-        </form>
-      </section>
 
-      <section aria-labelledby="preferensi-title">
-        <h2 id="preferensi-title">Preferensi Lokal</h2>
-        <p id="preferensi-status" aria-live="polite">Belum ada preferensi tersimpan.</p>
-      </section>
+            <div class="row g-3">
+              <div class="col-md-8 field">
+                <label for="paket">Produk atau paket yang diminati</label>
+                <select id="paket" name="paket" required aria-describedby="paket-error">
+                  <option value="">Pilih produk atau paket</option>
+                  <optgroup label="Kopi Seduh">
+                    <option value="kopi-tubruk-signature">Kopi Tubruk Signature (Rp18.000)</option>
+                    <option value="cappuccino-hangat">Cappuccino Hangat (Rp17.000)</option>
+                    <option value="manual-brew-v60">Manual Brew V60 Lokal (Rp22.000)</option>
+                  </optgroup>
+                  <optgroup label="Non-Kopi">
+                    <option value="teh-tubruk-kedai">Teh Tubruk Kedai (Rp12.000)</option>
+                    <option value="green-tea-seduh">Green Tea Seduh (Rp12.000)</option>
+                    <option value="hot-chocolate">Hot Chocolate (Rp14.000)</option>
+                    <option value="matcha-latte">Matcha Latte (Rp15.300 promo)</option>
+                  </optgroup>
+                  <optgroup label="Kemasan & Paket">
+                    <option value="kopi-kemasan">Biji &amp; Bubuk Kopi Kemasan (Rp58.500 promo)</option>
+                    <option value="paket-seduh-rumahan">Paket Seduh Rumahan (Rp95.000 - Cek Restok)</option>
+                    <option value="paket-diskusi-tim">Paket Diskusi &amp; Kantor (Rp75.000)</option>
+                  </optgroup>
+                  <optgroup label="Lainnya">
+                    <option value="kerja-sama">Konsultasi / Kerja Sama</option>
+                  </optgroup>
+                </select>
+                <p id="paket-error" class="field-error" aria-live="polite"></p>
+              </div>
 
-      <section aria-labelledby="preview-title">
-        <h2 id="preview-title">Preview Data</h2>
-        <pre id="preview-form" aria-live="polite">Data form akan muncul setelah tombol dikirim.</pre>
-      </section>
+              <div class="col-md-4 field">
+                <label for="jumlah">Jumlah (1-50)</label>
+                <input
+                  id="jumlah"
+                  name="jumlah"
+                  type="number"
+                  min="1"
+                  max="50"
+                  value="1"
+                  required
+                  aria-describedby="jumlah-error"
+                />
+                <p id="jumlah-error" class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
 
-      <section aria-labelledby="newsletter-title">
-        <h2 id="newsletter-title">Newsletter</h2>
-        <p>Daftar untuk info promo dan menu terbaru Ngopi Kuy.</p>
-        <form id="form-newsletter" action="#" method="post" novalidate>
-          <div class="field">
-            <label for="newsletter-email">Email newsletter</label>
-            <input id="newsletter-email" name="newsletterEmail" type="email" autocomplete="email" placeholder="Contoh: nama@gmail.com" required aria-describedby="newsletter-email-error" />
-            <p id="newsletter-email-error" class="field-error" aria-live="polite"></p>
-          </div>
-          <div class="form-actions">
-            <button type="submit">Langganan</button>
-            <button type="button" id="newsletter-reset" class="ghost-button">Hapus Status</button>
-          </div>
-          <p id="newsletter-feedback" class="form-feedback" aria-live="polite"></p>
-        </form>
-      </section>
+            <div class="field">
+              <label for="layanan">Metode layanan</label>
+              <select id="layanan" name="layanan" required aria-describedby="layanan-error">
+                <option value="ambil-di-kedai">Ambil langsung di kedai (Panjang, Pekalongan)</option>
+                <option value="antar-pekalongan">Antar area Kota Pekalongan</option>
+                <option value="tanya-saja">Hanya tanya informasi / kerja sama</option>
+              </select>
+              <p id="layanan-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <fieldset id="topik-group" aria-describedby="topik-error">
+                <legend>Topik pertanyaan</legend>
+                <div class="radio-group">
+                  <label class="radio-option"><input type="radio" name="topik" value="produk" required aria-describedby="topik-error" /> Informasi produk</label>
+                  <label class="radio-option"><input type="radio" name="topik" value="pesanan" required aria-describedby="topik-error" /> Simulasi pesanan</label>
+                  <label class="radio-option"><input type="radio" name="topik" value="kerja-sama" required aria-describedby="topik-error" /> Kerja sama</label>
+                </div>
+              </fieldset>
+              <p id="topik-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="pesan">Pesan atau catatan</label>
+              <textarea
+                id="pesan"
+                name="pesan"
+                rows="4"
+                placeholder="Tulis pesan atau catatan seduh Anda (minimal 20 karakter)"
+                required
+                minlength="20"
+                aria-describedby="pesan-error"
+              ></textarea>
+              <p id="pesan-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field field-checkbox">
+              <label class="checkbox-label" for="setuju">
+                <input id="setuju" name="setuju" type="checkbox" required aria-describedby="setuju-error" />
+                <span>Saya memahami bahwa formulir ini bersifat simulasi dan preview ditampilkan secara lokal di browser (tidak dikirim ke server).</span>
+              </label>
+              <p id="setuju-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Tampilkan Preview</button>
+              <button type="button" id="hapus-preferensi" class="ghost-button">Hapus Preferensi</button>
+            </div>
+            <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <div class="col-lg-5 d-flex flex-column gap-4">
+          <section class="surface-panel" aria-labelledby="preferensi-title">
+            <h2 id="preferensi-title" class="h5 mb-2">Preferensi Lokal</h2>
+            <p id="preferensi-status" class="mb-0" aria-live="polite">Belum ada preferensi tersimpan.</p>
+          </section>
+
+          <section class="surface-panel" aria-labelledby="preview-title">
+            <h2 id="preview-title" class="h5 mb-2">Preview Data Simulasi</h2>
+            <p class="small text-body-secondary mb-2">
+              Ringkasan di bawah hanya tersimpan di tampilan browser Anda, bukan pengiriman pesanan sungguhan.
+            </p>
+            <pre id="preview-form" aria-live="polite">Data form akan muncul setelah tombol Tampilkan Preview ditekan.</pre>
+          </section>
+
+          <section class="soft-panel" aria-labelledby="newsletter-title">
+            <h2 id="newsletter-title" class="h5 mb-2">Info Promo &amp; Menu Baru</h2>
+            <p class="mb-3">Catat email Anda secara lokal di browser untuk simulasi langganan info promo Ngopi Kuy.</p>
+            <form id="form-newsletter" class="form-panel" action="#" method="post" novalidate>
+              <div class="field">
+                <label for="newsletter-email">Email newsletter</label>
+                <input
+                  id="newsletter-email"
+                  name="newsletterEmail"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="nama@email.com"
+                  required
+                  aria-describedby="newsletter-email-error"
+                />
+                <p id="newsletter-email-error" class="field-error" aria-live="polite"></p>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan Langganan</button>
+                <button type="button" id="newsletter-reset" class="ghost-button">Hapus Status</button>
+              </div>
+              <p id="newsletter-feedback" class="form-feedback" aria-live="polite"></p>
+            </form>
+          </section>
+        </div>
+      </div>
     </main>
+
     <footer class="site-footer">
-      <p>&copy; 2026 Ngopi Kuy. Data pada halaman ini bersifat dummy.</p>
+      <div class="footer-inner">
+        <div>
+          <p class="footer-title">Ngopi Kuy Pekalongan</p>
+          <p>Panjang, Pekalongan | Senin-Jumat 08.00-20.00, Sabtu-Minggu 09.00-18.00</p>
+        </div>
+        <div>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+          <p>&copy; 2026 Ngopi Kuy. Data dan formulir pada website ini bersifat dummy untuk simulasi frontend.</p>
+        </div>
+      </div>
     </footer>
-    <script src="js/script.js"></script>
   </body>
 </html>

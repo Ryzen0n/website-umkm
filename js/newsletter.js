@@ -38,7 +38,11 @@
     }
   }
 
-  emailInput.addEventListener("blur", validasiNewsletter);
+  emailInput.addEventListener("blur", () => {
+    if (emailInput.value.trim() !== "" || emailInput.getAttribute("aria-invalid") === "true") {
+      validasiNewsletter();
+    }
+  });
   emailInput.addEventListener("input", () => {
     if (emailInput.getAttribute("aria-invalid") === "true") validasiNewsletter();
   });
@@ -48,16 +52,19 @@
     if (!validasiNewsletter() || !form.checkValidity()) {
       feedback.textContent = "Periksa kembali email newsletter.";
       feedback.classList.remove("success");
-      form.reportValidity();
       emailInput.focus();
       return;
     }
 
-    localStorage.setItem(
-      NEWSLETTER_KEY,
-      JSON.stringify({ subscribed: true, updatedAt: new Date().toISOString() })
-    );
-    feedback.textContent = "Simulasi langganan newsletter berhasil dicatat.";
+    try {
+      localStorage.setItem(
+        NEWSLETTER_KEY,
+        JSON.stringify({ subscribed: true, updatedAt: new Date().toISOString() })
+      );
+    } catch (error) {
+      console.warn("Gagal menyimpan status newsletter.", error);
+    }
+    feedback.textContent = "Simulasi langganan newsletter berhasil dicatat di browser.";
     feedback.classList.add("success");
     form.reset();
     emailInput.setAttribute("aria-invalid", "false");

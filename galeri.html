@@ -3,23 +3,55 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Galeri Ngopi Kuy - Website UMKM</title>
+    <meta
+      name="description"
+      content="Galeri dokumentasi suasana kedai, proses seduh manual, menu, dan nada penanda kedai Ngopi Kuy."
+    />
+    <title>Galeri Ngopi Kuy - Kedai Kopi Lokal Pekalongan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/app.js" defer></script>
+    <script src="js/script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
     <header class="site-header">
       <nav class="nav" aria-label="Navigasi utama">
         <a class="brand" href="index.html">
-          <img src="assets/images/logo_web.jpg" alt="Logo Ngopi Kuy" class="logo">
+          <img
+            src="assets/images/logo_web.jpg"
+            alt="Logo Ngopi Kuy"
+            class="logo"
+            width="52"
+            height="52"
+          />
+          <span>Ngopi Kuy</span>
         </a>
-        <button class="nav-toggle" type="button"
-          aria-expanded="false" aria-controls="menu-utama"
-          aria-label="Buka menu navigasi">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-utama"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </span>
+          <span>Menu</span>
         </button>
 
         <ul id="menu-utama">
@@ -31,36 +63,116 @@
         </ul>
       </nav>
     </header>
+
     <main id="konten" class="page">
-    <section aria-labelledby="media-title">
-      <h1>Galeri Ngopi Kuy</h1>
-        <h2 id="media-title">Media Usaha</h2>
+      <section aria-labelledby="galeri-title">
+        <p class="eyebrow">Dokumentasi</p>
+        <h1 id="galeri-title">Galeri Ngopi Kuy</h1>
+        <p>
+          Potret suasana kedai, aktivitas penyeduhan manual, serta sajian kopi dan non-kopi harian di Ngopi Kuy.
+        </p>
+      </section>
+
+      <section class="page-section" aria-labelledby="media-title">
+        <h2 id="media-title" class="mb-3">Suasana, Proses, dan Sajian</h2>
         <div class="gallery-grid">
-            <figure class="media-card">
-                <img src="assets/images/suasana.jpg" width="640" height="360" loading="lazy" alt="Suasana kedai Ngopi Kuy dengan pelanggan menikmati kopi" />
-                <figcaption>Suasana kedai Ngopi Kuy yang nyaman untuk bersantai.</figcaption>
-            </figure>
-            <figure class="media-card">
-                <img src="assets/images/proses.jpg" width="640" height="360" loading="lazy" alt="Barista menuang air panas ke dripper kopi" />
-                <figcaption>Proses seduh manual menjadi bagian dari cerita produk.</figcaption>
-            </figure>
-            <figure class="media-card">
-                <img src="assets/images/tim.jpg" width="640" height="360" loading="lazy" alt="Tim Ngopi Kuy" />
-                <figcaption>Tim Ngopi Kuy bekerja sama untuk memberikan layanan terbaik kepada pelanggan.</figcaption>
-            </figure>
+          <figure class="media-card">
+            <img
+              src="assets/images/suasana.jpg"
+              width="960"
+              height="524"
+              fetchpriority="high"
+              alt="Suasana ruang dalam kedai Ngopi Kuy dengan meja kayu dan pengunjung menggunakan laptop"
+            />
+            <figcaption>Area duduk dalam ruangan yang dimanfaatkan pengunjung untuk bekerja dan berdiskusi.</figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <img
+              src="assets/images/profil.jpg"
+              width="960"
+              height="524"
+              loading="lazy"
+              alt="Bagian depan kedai Ngopi Kuy dengan papan menu dan tempat duduk luar"
+            />
+            <figcaption>Tampak depan kedai Ngopi Kuy dengan papan menu harian dan area duduk santai.</figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <img
+              src="assets/images/proses.jpg"
+              width="960"
+              height="524"
+              loading="lazy"
+              alt="Barista menuang air panas dari teko leher angsa ke dripper kopi V60"
+            />
+            <figcaption>Proses seduh manual V60 yang dilakukan langsung oleh barista kedai.</figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <img
+              src="assets/images/tim.jpg"
+              width="960"
+              height="524"
+              loading="lazy"
+              alt="Tim barista tersenyum di belakang meja bar kopi"
+            />
+            <figcaption>Tim barista yang bertugas menyiapkan seduhan dan melayani pesanan harian.</figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <img
+              src="assets/images/produk1.jpg"
+              width="960"
+              height="536"
+              loading="lazy"
+              alt="Secangkir Kopi Tubruk Signature panas di atas meja kayu"
+            />
+            <figcaption>Kopi Tubruk Signature disajikan panas dalam cangkir klasik.</figcaption>
+          </figure>
+
+          <figure class="media-card">
+            <img
+              src="assets/images/produk2-cappucino.jpg"
+              width="960"
+              height="524"
+              loading="lazy"
+              alt="Secangkir Cappuccino Hangat dengan latte art di atas tatakan kayu"
+            />
+            <figcaption>Cappuccino Hangat dengan busa susu lembut untuk teman pagi.</figcaption>
+          </figure>
         </div>
-    </section>
-    <section aria-labelledby="audio-title">
+      </section>
+
+      <section class="page-section surface-panel" aria-labelledby="audio-title">
+        <p class="eyebrow">Identitas Suara</p>
         <h2 id="audio-title">Nada Penanda Kedai</h2>
-        <p id="audio-note">Audio ini menunjukkan nada penanda yang digunakan di kedai Ngopi Kuy.</p>
-        <audio controls aria-describedby="audio-note" src="assets/audio/audio.mp3">
-            Browser Anda tidak mendukung pemutar audio.
+        <p id="audio-note">
+          Contoh audio nada penanda yang diputar saat pesanan siap diambil di meja bar Ngopi Kuy.
+        </p>
+        <audio controls preload="metadata" aria-describedby="audio-note" src="assets/audio/audio.mp3">
+          Browser Anda tidak mendukung pemutar audio.
         </audio>
-    </section>
+      </section>
     </main>
+
     <footer class="site-footer">
-      <p>&copy; 2026 Ngopi Kuy. Data pada halaman ini bersifat dummy.</p>
+      <div class="footer-inner">
+        <div>
+          <p class="footer-title">Ngopi Kuy Pekalongan</p>
+          <p>Panjang, Pekalongan | Senin-Jumat 08.00-20.00, Sabtu-Minggu 09.00-18.00</p>
+        </div>
+        <div>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+          <p>&copy; 2026 Ngopi Kuy. Data dan formulir pada website ini bersifat dummy untuk simulasi frontend.</p>
+        </div>
+      </div>
     </footer>
-    <script src="js/script.js"></script>
   </body>
 </html>

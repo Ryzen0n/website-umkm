@@ -3,23 +3,55 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ngopi kuy - Website UMKM</title>
+    <meta
+      name="description"
+      content="Ngopi Kuy Pekalongan: kedai kopi lokal, menu non-kopi, dan kopi kemasan seduh rumahan untuk belajar, bekerja, dan berdiskusi."
+    />
+    <title>Ngopi Kuy - Kedai Kopi Lokal Pekalongan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
-    <script src="js/app.js" defer></script>
+    <script src="js/script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#konten">Lewati ke konten utama</a>
     <header class="site-header">
       <nav class="nav" aria-label="Navigasi utama">
         <a class="brand" href="index.html">
-          <img src="assets/images/logo_web.jpg" alt="Logo Ngopi Kuy" class="logo">
+          <img
+            src="assets/images/logo_web.jpg"
+            alt="Logo Ngopi Kuy"
+            class="logo"
+            width="52"
+            height="52"
+          />
+          <span>Ngopi Kuy</span>
         </a>
-        <button class="nav-toggle" type="button"
-          aria-expanded="false" aria-controls="menu-utama"
-          aria-label="Buka menu navigasi">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-utama"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </span>
+          <span>Menu</span>
         </button>
 
         <ul id="menu-utama">
@@ -31,75 +63,218 @@
         </ul>
       </nav>
     </header>
+
     <main id="konten" class="page">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-content">
-          <p class="eyebrow">UMKM Pekalongan</p>
+          <p class="eyebrow">UMKM Kopi Pekalongan</p>
           <h1 id="hero-title">Ngopi Kuy</h1>
-          <p>Kopi lokal pilihan untuk teman belajar, bekerja, dan berdiskusi.</p>
-          <button id="promoButton" type="button">Lihat promo hari ini</button>
+          <p class="hero-lead">
+            Kopi lokal pilihan untuk teman belajar, bekerja, dan berdiskusi. Tersedia seduhan hangat di kedai hingga kopi kemasan untuk di rumah.
+          </p>
+          <div class="hero-actions">
+            <a class="hero-btn-primary" href="produk.html">Jelajahi Katalog</a>
+            <button
+              id="promoButton"
+              class="hero-btn-secondary"
+              type="button"
+              aria-expanded="false"
+              aria-controls="promo-panel"
+            >
+              Lihat promo minggu ini
+            </button>
+          </div>
+          <div id="promo-panel" class="promo-panel" hidden>
+            <p class="mb-1">
+              <strong>Promo aktif:</strong> Diskon 10% untuk Matcha Latte dan Biji &amp; Bubuk Kopi Kemasan.
+            </p>
+            <a href="produk.html">Buka detail promo di halaman Produk</a>
+          </div>
         </div>
-          <img class="hero-image" src="assets/images/etalase-kopi.svg" width="640" height="360" alt="Etalase Kopi Nusa berisi kemasan kopi lokal" />
+        <img
+          class="hero-image"
+          src="assets/images/suasana.jpg"
+          width="960"
+          height="524"
+          fetchpriority="high"
+          alt="Suasana kedai Ngopi Kuy dengan pengunjung yang sedang belajar dan berdiskusi"
+        />
       </section>
-      <section aria-labelledby="produk-title" class="products">
-        <h2 id="produk-title">Produk Coffee Unggulan</h2>
-        <div class="product-list">
-          <figure class="product-card">
-            <h3>Kopi Tubruk Signature</h3>
-              <img src="assets/images/produk1.jpg" width="640" height="360" loading="lazy" alt="Kopi Tubruk Signature" />
-              <figcaption>Kopi pekat dengan rasa pahit yang khas, cocok untuk pecinta kopi sejati.</figcaption>
-              <p class="price">Rp18.000</p>
-          </figure>
-          <figure class="product-card">
-            <h3>Cappuccino</h3>
-              <img src="assets/images/produk2-cappucino.jpg" width="640" height="360" loading="lazy" alt="Cappuccino" />
-              <figcaption>Minuman kopi dengan rasa lembut dan aroma yang khas, cocok untuk menikmati di pagi hari.</figcaption>
-              <p class="price">Rp17.000</p>
-          </figure>
+
+      <section class="page-section" aria-labelledby="unggulan-title">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+          <div>
+            <p class="eyebrow">Pilihan Harian</p>
+            <h2 id="unggulan-title" class="mb-0">Menu Kedai Andalan</h2>
+          </div>
+          <a class="btn btn-outline-secondary btn-sm" href="produk.html">Lihat semua 10 produk</a>
+        </div>
+
+        <div class="row g-4">
+          <article class="col-md-6 col-lg-3">
+            <div class="card product-card h-100">
+              <img
+                src="assets/images/produk1.jpg"
+                class="product-thumb"
+                width="960"
+                height="536"
+                loading="lazy"
+                alt="Secangkir Kopi Tubruk Signature panas di atas meja kayu"
+              />
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="featured-badge align-self-start">Menu Unggulan</span>
+                <h3 class="h5 card-title mb-0">Kopi Tubruk Signature</h3>
+                <p class="product-desc mb-0">Kopi pekat dengan aroma cokelat sangrai yang kuat.</p>
+                <p class="price">Rp18.000</p>
+                <a class="btn btn-primary btn-sm mt-auto" href="kontak.html?produk=kopi-tubruk-signature">
+                  Pesan / Tanya
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-md-6 col-lg-3">
+            <div class="card product-card h-100">
+              <img
+                src="assets/images/produk2-cappucino.jpg"
+                class="product-thumb"
+                width="960"
+                height="524"
+                loading="lazy"
+                alt="Secangkir Cappuccino Hangat dengan latte art di tatakan kayu"
+              />
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="featured-badge align-self-start">Menu Unggulan</span>
+                <h3 class="h5 card-title mb-0">Cappuccino Hangat</h3>
+                <p class="product-desc mb-0">Espresso lokal seimbang dengan busa susu lembut.</p>
+                <p class="price">Rp17.000</p>
+                <a class="btn btn-primary btn-sm mt-auto" href="kontak.html?produk=cappuccino-hangat">
+                  Pesan / Tanya
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-md-6 col-lg-3">
+            <div class="card product-card h-100">
+              <img
+                src="assets/images/matcha.jpg"
+                class="product-thumb"
+                width="960"
+                height="536"
+                loading="lazy"
+                alt="Secangkir Matcha Latte dengan latte art daun"
+              />
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="featured-badge align-self-start">Promo -10%</span>
+                <h3 class="h5 card-title mb-0">Matcha Latte</h3>
+                <p class="product-desc mb-0">Matcha lembut berpadu susu segar, cocok untuk sore hari.</p>
+                <p class="price">
+                  <span class="price-promo">Rp15.300</span>
+                  <del class="price-original">Rp17.000</del>
+                </p>
+                <a class="btn btn-primary btn-sm mt-auto" href="kontak.html?produk=matcha-latte">
+                  Pesan / Tanya
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="col-md-6 col-lg-3">
+            <div class="card product-card h-100">
+              <img
+                src="assets/images/coklat.jpg"
+                class="product-thumb"
+                width="960"
+                height="536"
+                loading="lazy"
+                alt="Secangkir Hot Chocolate pekat dengan taburan cokelat parut"
+              />
+              <div class="card-body d-flex flex-column gap-2">
+                <span class="stock-badge align-self-start">Non-Kopi</span>
+                <h3 class="h5 card-title mb-0">Hot Chocolate</h3>
+                <p class="product-desc mb-0">Minuman cokelat hangat dengan rasa manis seimbang.</p>
+                <p class="price">Rp14.000</p>
+                <a class="btn btn-primary btn-sm mt-auto" href="kontak.html?produk=hot-chocolate">
+                  Pesan / Tanya
+                </a>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
-      <section aria-labelledby="produk-title" class="products">
-        <h2 id="produk-title">Produk Non-Coffee</h2>
-        <div class="product-list">
-          <figure class="product-card">
-            <h3>Tea</h3>
-              <img src="assets/images/tea.jpg" width="640" height="360" loading="lazy" alt="Tea" />
-              <figcaption>Minuman hangat dengan berbagai varian rasa untuk menemani hari Anda.</figcaption>
-              <p class="price">Rp12.000</p>
-          </figure>
-          <figure class="product-card">
-            <h3>Green Tea</h3>
-              <img src="assets/images/greentea.jpg" width="640" height="360" loading="lazy" alt="Green Tea" />
-              <figcaption>Minuman hangat dengan rasa segar dan khas, cocok untuk menemani hari Anda.</figcaption>
-              <p class="price">Rp12.000</p>
-          </figure>
-          <figure class="product-card">
-            <h3>Hot Chocolate</h3>
-              <img src="assets/images/coklat.jpg" width="640" height="360" loading="lazy" alt="Hot Chocolate" />
-              <figcaption>Minuman hangat dengan rasa manis dan khas, cocok untuk menemani hari Anda.</figcaption>
-              <p class="price">Rp14.000</p>
-          </figure>
-          <figure class="product-card">
-            <h3>Matcha Latte</h3>
-              <img src="assets/images/matcha.jpg" width="640" height="360" loading="lazy" alt="Matcha Latte" />
-              <figcaption>Minuman hangat dengan rasa khas matcha, cocok untuk menemani hari Anda.</figcaption >
-              <p class="price">Rp17.000</p>
-          </figure>
+
+      <section class="page-section soft-panel" aria-labelledby="paket-title">
+        <div class="row align-items-center g-4">
+          <div class="col-md-7">
+            <p class="eyebrow">Kemasan &amp; Kerja Kelompok</p>
+            <h2 id="paket-title">Seduh di Rumah atau Pesan untuk Tim</h2>
+            <p>
+              Selain minuman siap saji di kedai, Ngopi Kuy menyediakan Biji &amp; Bubuk Kopi Kemasan (mulai Rp58.500 saat promo) dan Paket Diskusi &amp; Kantor seharga Rp75.000.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-primary" href="produk.html">Buka Katalog Lengkap</a>
+              <a class="btn btn-outline-secondary" href="kontak.html?produk=paket-diskusi-tim">
+                Simulasi Pesan Paket
+              </a>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <img
+              src="assets/images/etalase-kopi.svg"
+              width="640"
+              height="360"
+              loading="lazy"
+              class="rounded-3 border bg-white"
+              alt="Ilustrasi kemasan Arabika, Robusta, dan Drip Bag Ngopi Kuy"
+            />
+          </div>
         </div>
       </section>
-      <section aria-labelledby="kontak-title" class="kontak" id="kontak">
-        <h2 id="kontak-title">Kontak Kami</h2>
-        <ul class="kontak-list">
-          <li>Ngopi Kuy berlokasi di Panjang, Pekalongan</li>
-          <li>Jam Layanan: Senin-Jumat 08.00 - 20.00, Sabtu-Minggu 09.00 - 18.00</li>
-          <li>Hubungi kami melalui email: <a href="mailto:info@ngopikuy.com">info@ngopikuy.com</a></li>
-          <li>atau hubungi kami melalui instagram: @ngopikuy</li>
-        </ul>
-        </section>
+
+      <section class="page-section surface-panel" aria-labelledby="kontak-title" id="kontak">
+        <div class="row g-4 align-items-center">
+          <div class="col-md-7">
+            <p class="eyebrow">Kunjungan &amp; Layanan</p>
+            <h2 id="kontak-title">Lokasi dan Jam Buka Kedai</h2>
+            <ul class="mb-0">
+              <li><strong>Alamat:</strong> Panjang, Pekalongan</li>
+              <li><strong>Senin - Jumat:</strong> 08.00 - 20.00 WIB</li>
+              <li><strong>Sabtu - Minggu:</strong> 09.00 - 18.00 WIB</li>
+              <li><strong>Email:</strong> <a href="mailto:info@ngopikuy.com">info@ngopikuy.com</a></li>
+              <li><strong>Instagram:</strong> @ngopikuy</li>
+            </ul>
+          </div>
+          <div class="col-md-5">
+            <p class="mb-3">
+              Ingin menanyakan ketersediaan stok biji kopi, memesan paket diskusi, atau mengenal cerita usaha kami?
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a class="btn btn-primary" href="kontak.html">Kirim Pertanyaan</a>
+              <a class="btn btn-outline-secondary" href="tentang.html">Tentang Ngopi Kuy</a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
     <footer class="site-footer">
-      <p>&copy; 2026 Ngopi Kuy. Data pada halaman ini bersifat dummy.</p>
+      <div class="footer-inner">
+        <div>
+          <p class="footer-title">Ngopi Kuy Pekalongan</p>
+          <p>Panjang, Pekalongan | Senin-Jumat 08.00-20.00, Sabtu-Minggu 09.00-18.00</p>
+        </div>
+        <div>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="galeri.html">Galeri</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+          <p>&copy; 2026 Ngopi Kuy. Data dan formulir pada website ini bersifat dummy untuk simulasi frontend.</p>
+        </div>
+      </div>
     </footer>
-    <script src="js/script.js"></script>
   </body>
 </html>
