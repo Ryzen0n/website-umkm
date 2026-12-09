@@ -1,8 +1,5 @@
 "use strict";
 
-/**
- * Data Produk UMKM
- */
 const produkUmkm = [
   { nama: "Arabika Gayo", kategori: "Kopi", harga: 85000, stok: 12, unggulan: true, diskonPersen: 10 },
   { nama: "Robusta Temanggung", kategori: "Kopi", harga: 65000, stok: 4, unggulan: false },
@@ -10,9 +7,7 @@ const produkUmkm = [
   { nama: "Drip Bag Nusantara", kategori: "Kopi", harga: 45000, stok: 18, unggulan: false },
 ];
 
-/**
- * Format angka menjadi mata uang Rupiah (IDR).
- */
+
 function formatRupiah(nilai) {
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
@@ -21,9 +16,7 @@ function formatRupiah(nilai) {
   }).format(nilai);
 }
 
-/**
- * Menentukan label dan class badge berdasarkan jumlah stok.
- */
+
 function statusStok(stok) {
   if (stok <= 0) {
     return { label: "Habis", className: "warning" };
@@ -36,9 +29,7 @@ function statusStok(stok) {
   return { label: "Tersedia", className: "" };
 }
 
-/**
- * Menghitung harga akhir setelah diskon jika produk memiliki diskonPersen valid.
- */
+
 function hitungHargaPromo(produk) {
   if (
     typeof produk.diskonPersen === "number" &&
@@ -52,9 +43,7 @@ function hitungHargaPromo(produk) {
   return produk.harga;
 }
 
-/**
- * Menyusun ringkasan jumlah produk per kategori.
- */
+
 function formatRingkasanKategori(daftarProduk) {
   const hitungan = daftarProduk.reduce((akumulator, produk) => {
     akumulator[produk.kategori] = (akumulator[produk.kategori] || 0) + 1;
@@ -66,9 +55,7 @@ function formatRingkasanKategori(daftarProduk) {
     .join(", ");
 }
 
-/**
- * Seleksi target DOM untuk katalog produk dinamis.
- */
+/* Seleksi target DOM.*/
 const produkGrid = document.querySelector("#produk-grid");
 const produkStatus = document.querySelector("#produk-status");
 const produkUnggulanEl = document.querySelector("#produk-unggulan");
@@ -76,15 +63,11 @@ const kategoriRingkasanEl = document.querySelector("#kategori-ringkasan");
 const tombolFilter = document.querySelectorAll("[data-filter]");
 const tombolFilterStok = document.querySelectorAll("[data-stok]");
 
-/**
- * State filter aktif.
- */
+
 let kategoriTerpilih = "Semua";
 let stokTerpilih = "Semua";
 
-/**
- * Membuat elemen DOM kartu produk tanpa mencampur string HTML.
- */
+
 function buatElemenProduk(produk) {
   const card = document.createElement("article");
   card.classList.add("product-card");
@@ -140,9 +123,6 @@ function buatElemenProduk(produk) {
   return card;
 }
 
-/**
- * Membuat elemen empty state ketika filter tidak menghasilkan produk.
- */
 function buatEmptyState(kategori, stok = "Semua") {
   const empty = document.createElement("p");
   empty.classList.add("empty-state");
@@ -154,9 +134,7 @@ function buatEmptyState(kategori, stok = "Semua") {
   return empty;
 }
 
-/**
- * Merender daftar produk berdasarkan filter kategori dan filter stok aktif.
- */
+
 function renderProduk(kategoriAktif = kategoriTerpilih, stokAktif = stokTerpilih) {
   kategoriTerpilih = kategoriAktif;
   stokTerpilih = stokAktif;
@@ -191,7 +169,7 @@ function renderProduk(kategoriAktif = kategoriTerpilih, stokAktif = stokTerpilih
     kategoriRingkasanEl.textContent = `Ringkasan kategori: ${formatRingkasanKategori(produkUmkm)}`;
   }
 
-  // Challenge: teks penghitung kategori aktif dinamis dan tetap benar saat hasil kosong
+
   const labelStatus =
     stokAktif === "Semua"
       ? `Kategori ${kategoriAktif} menampilkan ${produkTampil.length} produk dari ${produkUmkm.length} total produk.`
@@ -209,9 +187,7 @@ function renderProduk(kategoriAktif = kategoriTerpilih, stokAktif = stokTerpilih
   });
 }
 
-/**
- * Pasang event listener untuk setiap tombol filter kategori.
- */
+/*event listener filter kategori.*/
 tombolFilter.forEach((tombol) => {
   tombol.addEventListener("click", (event) => {
     const tombolAktif = event.currentTarget;
@@ -224,9 +200,7 @@ tombolFilter.forEach((tombol) => {
   });
 });
 
-/**
- * Pengayaan: Pasang event listener untuk setiap tombol filter status stok.
- */
+/*event listener tombol filter status stok.*/
 tombolFilterStok.forEach((tombol) => {
   tombol.addEventListener("click", (event) => {
     const tombolAktif = event.currentTarget;

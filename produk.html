@@ -8,6 +8,7 @@
       content="Katalog produk kopi seduh, minuman non-kopi, biji kemasan, dan paket diskusi dari Ngopi Kuy Pekalongan."
     />
     <title>Produk Ngopi Kuy - Kedai Kopi Lokal Pekalongan</title>
+    <link rel="icon" href="assets/images/logo_web.jpg" type="image/jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,10 +17,6 @@
     />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
@@ -99,7 +96,7 @@
           <div class="filter-section">
             <div class="filter-group">
               <span class="filter-label">Kategori:</span>
-              <div class="filter-bar" aria-label="Filter kategori produk">
+              <div class="filter-bar" role="group" aria-label="Filter kategori produk">
                 <button type="button" class="filter-button is-active" data-filter="Semua" aria-pressed="true">Semua</button>
                 <button type="button" class="filter-button" data-filter="Kopi Seduh" aria-pressed="false">Kopi Seduh</button>
                 <button type="button" class="filter-button" data-filter="Non-Kopi" aria-pressed="false">Non-Kopi</button>
@@ -109,7 +106,7 @@
 
             <div class="filter-group">
               <span class="filter-label">Stok:</span>
-              <div class="filter-bar" aria-label="Filter status stok produk">
+              <div class="filter-bar" role="group" aria-label="Filter status stok produk">
                 <button type="button" class="filter-button is-active" data-stok="Semua" aria-pressed="true">Semua</button>
                 <button type="button" class="filter-button" data-stok="Tersedia" aria-pressed="false">Tersedia</button>
                 <button type="button" class="filter-button" data-stok="Stok terbatas" aria-pressed="false">Stok terbatas</button>
@@ -212,11 +209,12 @@
       </section>
     </main>
 
-    <!-- Modal Detail Produk -->
     <div
       class="modal fade"
       id="produkModal"
       tabindex="-1"
+      role="dialog"
+      aria-modal="true"
       aria-labelledby="produkModalTitle"
       aria-hidden="true"
     >
